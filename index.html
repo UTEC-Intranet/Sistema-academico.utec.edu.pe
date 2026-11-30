@@ -3596,6 +3596,9 @@ dialog button { background: #b3ccff; color: #132743; border-radius: 18px; paddin
   window.addEventListener('pageshow', event => {
     if (event.persisted && readProfile() !== activeProfile) location.reload();
   });
+  // Al abrir la página sin sesión, empezar siempre en #inicio aunque la dirección traiga
+  // una pantalla de acceso guardada (#correo, #bloqueado, #selector, #confirmar…).
+  if (!activeProfile && /^#(correo|bloqueado|selector|confirmar)/.test(location.hash)) history.replaceState(null, '', '#inicio');
   if (performance.getEntriesByType('navigation')[0]?.type === 'reload' && location.hash.startsWith('#/') && !closed) loadSession(route);
   else route();
 })();
