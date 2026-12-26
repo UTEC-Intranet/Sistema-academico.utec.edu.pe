@@ -2785,7 +2785,7 @@ dialog button { background: #b3ccff; color: #132743; border-radius: 18px; paddin
           }) : currentReports.map(report => ({ ...enrolled.find(c => c.code === report.code), ...report }));
           const summary = byId('notes-info');
           const total = list.reduce((sum, course) => sum + course.credits, 0);
-          summary.innerHTML = (projection ? '<p><strong>Simulación local de notas</strong></p>' : '') + pairs([['Alumno:', student.name], ['Programa:', student.program], ['Carrera:', student.career], ['Promedio ponderado:', REAL?.averages?.[period] ?? (firstTerm ? '14.57' : currentAverage)], ['Cursos matriculados:', list.length], ['Cantidad de créditos:', total]]) + '<div class="actions"><button type="button" id="download-notes" class="btn btn-danger">Descargar</button></div>';
+          summary.innerHTML = pairs([['Alumno:', student.name], ['Programa:', student.program], ['Carrera:', student.career], ['Promedio ponderado:', REAL?.averages?.[period] ?? (firstTerm ? '14.57' : currentAverage)], ['Cursos matriculados:', list.length], ['Cantidad de créditos:', total]]) + '<div class="actions"><button type="button" id="download-notes" class="btn btn-danger">Descargar</button></div>';
           byId('notes-courses').innerHTML = list.map(report => {
             const c = report;
             return `<section class="card"><h3 style="background:${report.color}">${esc(c.name)} (${esc(c.code)})</h3><div class="card-body">
